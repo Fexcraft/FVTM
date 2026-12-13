@@ -1,0 +1,63 @@
+package net.fexcraft.mod.fvtm.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
+import net.fexcraft.mod.fvtm.item.ToolboxItem;
+import net.fexcraft.mod.fvtm.item.WireCompItem;
+import net.fexcraft.mod.fvtm.item.WireItem;
+import net.fexcraft.mod.fvtm.sys.uni.SystemManager;
+import net.fexcraft.mod.fvtm.sys.uni.SystemRegion;
+import net.fexcraft.mod.fvtm.sys.wire.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+
+import static net.fexcraft.mod.fvtm.FVTMC.LEVEL_RS_KEY;
+import static net.fexcraft.mod.fvtm.data.ToolboxType.*;
+import static net.fexcraft.mod.fvtm.render.UniWireRenderer.DATA;
+
+/**
+ * @author Ferdinand Calo' (FEX___96)
+ */
+public class WireRenderer {
+
+	private static WireSystem wiredata;
+	private static ItemStack held;
+
+	public static void renderWires(LevelSubmitContext context){
+		wiredata = SystemManager.get(SystemManager.Systems.WIRE, context.levelState().getData(LEVEL_RS_KEY).key);
+		if(wiredata == null || wiredata.getRegions() == null) return;
+		held = Minecraft.getInstance().player.getMainHandItem();
+		DATA.ih_wire = held.getItem() instanceof WireItem;
+		if(DATA.ih_wire) DATA.wiretype = ((WireItem)held.getItem()).getContent();
+		DATA.ih_tb_rem = held.getItem() instanceof ToolboxItem ti && WIRE_REMOVAL.eq(ti.var);
+		DATA.ih_tb_slack = held.getItem() instanceof ToolboxItem ti && WIRE_SLACK.eq(ti.var);
+		DATA.ih_tb_comp = held.getItem() instanceof ToolboxItem ti&& WIRE_COMPONENT.eq(ti.var);
+		if(held.getItem() instanceof WireCompItem){
+			DATA.comp = ((WireCompItem)held.getItem()).getContent();
+			DATA.ih_comp_relay = DATA.comp.getType().equals("relay");
+			DATA.ih_comp = !DATA.ih_comp_relay;
+		}
+		else DATA.ih_comp_relay = DATA.ih_comp = false;
+		//
+		double cx = context.levelState().cameraRenderState.pos.x;
+		double cy = context.levelState().cameraRenderState.pos.y;
+		double cz = context.levelState().cameraRenderState.pos.z;
+		PoseStack pose = context.poseStack();
+		RenderUtil26.set(pose, context.submitNodeCollector(), FvtmRenderTypes.white(), 0);
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		pose.pushPose();
+		pose.translate(-cx, -cy, -cz);
+		for(SystemRegion<?, RelayHolder> reg : wiredata.getRegions().values()){
+			for(RelayHolder holder : reg.getObjects().values()){
+				for(WireRelay relay : holder.relays.values()){
+					//TODO Renderer26.light = LevelRenderer.getLightColor(camera.getEntity().level(), pos.set(relay.pos.x, relay.pos.y + 0.1, relay.pos.z));
+					//TODO frustum check
+					UniWireRenderer.renderRelay(holder, relay, 0, 0, 0, DATA, 0f);
+				}
+			}
+		}
+		pose.popPose();
+	}
+
+}

@@ -33,3 +33,4 @@ old/
 src/main/resources/assets/fvtm/test/
 *gradlew.bat
 *gradlew
+/fabric_lv/run

@@ -21,7 +21,7 @@ public class FMFModelLoader implements ModelLoader {
 	@Override
 	public boolean load(String loc, ModelData confdata, DefaultModel model) throws Exception {
 		InputStreamWithFallback iswf = FvtmResources.getAssetInputStreamWithFallback(loc);
-		JsonHandler.wrap(FMFParser.parse((DefaultModel)model, iswf.stream()), confdata);
+		FMFParser.parse((DefaultModel)model, iswf.stream(), confdata);
 		iswf.close();
 		return true;
 	}

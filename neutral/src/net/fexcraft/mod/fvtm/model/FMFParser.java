@@ -5,15 +5,17 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
+import net.fexcraft.app.json.JsonArray;
+import net.fexcraft.app.json.JsonValue;
 import net.fexcraft.lib.common.math.RGB;
 import net.fexcraft.lib.common.math.V3F;
 import net.fexcraft.lib.frl.*;
 import net.fexcraft.lib.frl.gen.AxisDir;
 import net.fexcraft.lib.frl.gen.Generator;
 
+import static net.fexcraft.app.json.JsonHandler.parseValue;
 import static net.fexcraft.lib.common.Static.sixteenth;
 import static net.fexcraft.lib.frl.gen.Generator.Values.*;
 
@@ -33,10 +35,11 @@ public class FMFParser {
 	private static final int PBS = 16, PBC = 17, PBE = 18;
 	private static final int PCRL = 16, PCD = 17, PCSG = 18, PCSL = 19, PCTO = 20, PCTR = 21, PCRT = 22;
 	
-	public static HashMap<String, Object> parse(DefaultModel model, InputStream stream) throws IOException {
+	public static void parse(DefaultModel model, InputStream stream, ModelData conf) throws IOException {
 		int f0 = stream.read(), f1 = stream.read(), f2 = stream.read(), format = stream.read();
-		if(f0 != 6 || f1 != 13 || f2 != 6 || format < 0) return new HashMap<>();
-		HashMap<String, Object> data = new HashMap<>();
+		if(f0 != 6 || f1 != 13 || f2 != 6 || format < 0) return;
+		boolean fu = conf.getBoolean("FlipU", false);
+		boolean fv = conf.getBoolean("FlipV", false);
 		int r = -1;
 		String larray = null;
 		while((r = stream.read()) > -1){
@@ -58,34 +61,30 @@ public class FMFParser {
 				}
 				case G:{
 					ModelGroup group = new ModelGroup(readString(stream));
-					readPolygons(stream, group, model.tex_width, model.tex_height);
+					readPolygons(stream, group, model.tex_width, model.tex_height, fu, fv);
 					model.groups.add(group);
 					break;
 				}
 				case V:{
-					data.put(readString(stream), readString(stream));
+					conf.add(readString(stream), parseValue(readString(stream)));
 					break;
 				}
 				case A:{
-					if(!data.containsKey(larray = readString(stream))) data.put(larray, new ArrayList<String>());
+					if(!conf.has(larray = readString(stream))) conf.addArray(larray);
 					break;
 				}
 				case AE:{
 					if(larray == null) continue;
-					Object obj = data.get(larray);
-					if(obj instanceof List == false){
-						ArrayList list = new ArrayList<>();
-						list.add(obj.toString());
-						list.add(readString(stream));
-						data.put(larray, list);
+					JsonValue obj = conf.get(larray);
+					if(!obj.isArray()){
+						conf.add(larray, new JsonArray(parseValue(obj.toString()), parseValue(readString(stream))));
 					}
-					else ((List<String>)obj).add(readString(stream));
+					else obj.asArray().add(parseValue(readString(stream)));
 					break;
 				}
 				default: break;
 			}
 		}
-		return data;
 	}
 
 	private static byte[] read(InputStream stream) throws IOException {
@@ -104,7 +103,7 @@ public class FMFParser {
 		return new String(read(stream), StandardCharsets.UTF_8);
 	}
 	
-	private static void readPolygons(InputStream stream, ModelGroup group, int tx, int ty) throws IOException {
+	private static void readPolygons(InputStream stream, ModelGroup group, int tx, int ty, boolean fu, boolean fv) throws IOException {
 		int r = -1, tv = 0;
 		ArrayList<Vertex> verts = new ArrayList<>();
 		ArrayList<V3F> norms = new ArrayList<>();
@@ -119,6 +118,7 @@ public class FMFParser {
 			else if(r == PC) gen = new Generator(hedron, Generator.Type.CYLINDER);
 			if(gen != null){
 				gen.set(SCALE, sixteenth).set(TEXTURE_WIDTH, (float)tx).set(TEXTURE_HEIGHT, (float)ty);
+				gen.set(FLIP_U, fu).set(FLIP_V, fv);
 			}
 			//
 			while(true){

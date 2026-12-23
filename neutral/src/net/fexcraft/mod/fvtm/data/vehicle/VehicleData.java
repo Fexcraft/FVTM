@@ -189,22 +189,16 @@ public class VehicleData extends ContentData<Vehicle, VehicleData> implements Co
 				TagCW com = cattrs.getCompound(key);
 				Attribute<?> attr = getAttribute(key);
 				if(attr == null){
-					attr = Attribute.parse(key, com);
-					if(attr != null) attributes.put(key, attr);
+					//attr = Attribute.parse(key, com);
+					//if(attr != null) attributes.put(key, attr);
+					PartData part = getAttributeOrigin(com.getString("origin"));
+					if(part == null) continue;
+					Attribute<?> pa = part.getType().getDefaultAttributes().get(key);
+					if(pa == null) continue;
+					attributes.put(key, attr = pa.createCopy(com.getString("origin")));
 				}
-				else{
-					attr.load(com);
-				}
+				attr.load(com);
 			}
-		}
-		for(Attribute<?> attr : type.getDefaultAttributes().values()){
-			if(!attributes.containsKey(attr.id)){
-				Attribute<?> copy = attr.createCopy(null);
-				attributes.put(copy.id, copy);
-			}
-			Attribute<?> attri = attributes.get(attr.id);
-			attri.copyBoxesFrom(attr);
-			attri.perm = attr.perm;
 		}
 		if(EnvInfo.CLIENT){
 			for(Attribute<?> attr : attributes.values()) attr.genDefaultIcons();
@@ -315,18 +309,6 @@ public class VehicleData extends ContentData<Vehicle, VehicleData> implements Co
 		for(PartData data : parts.values()){
 			for(Map.Entry<String, Sound> entry : data.getType().getSounds().entrySet()){
 				if(!sounds.containsKey(entry.getKey()) || entry.getValue().override) sounds.put(entry.getKey(), entry.getValue());
-			}
-		}
-		//
-		for(Attribute<?> attr : attributes.values()){
-			if(attr.origin == null) continue;
-			PartData part = getAttributeOrigin(attr.origin);
-			if(part == null) continue;
-			for(Attribute<?> ettr : part.getType().getDefaultAttributes().values()){
-				if(ettr.id.equals(attr.id)){
-					attr.copyBoxesFrom(ettr);
-					break;
-				}
 			}
 		}
 		//
@@ -800,7 +782,8 @@ public class VehicleData extends ContentData<Vehicle, VehicleData> implements Co
 
 	public PartData getAttributeOrigin(String origin){
 		if(origin == null) return null;
-		return parts.get(origin.split("\\|")[0]);
+		String or = origin.split("\\|")[0];
+		return parts.get(or.startsWith("vehicle:") ? or.substring(8) : or);
 	}
 
 	public boolean hasCompatibleConnector(List<String> categories){

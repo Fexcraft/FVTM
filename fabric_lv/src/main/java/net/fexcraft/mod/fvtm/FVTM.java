@@ -106,7 +106,7 @@ public class FVTM implements ModInitializer {
 
 	@Override
 	public void onInitialize(){
-		FvtmRegistry.init("1.21", new File(FabricLoader.getInstance().getGameDirectory(), "/config/"));
+		FvtmRegistry.init("26.4", new File(FabricLoader.getInstance().getGameDirectory(), "/config/"));
 		Logger LOGGER21 = LoggerFactory.getLogger("fvtm");
 		FvtmLogger.LOGGER = new FvtmLogger() {
 			@Override

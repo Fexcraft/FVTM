@@ -45,7 +45,7 @@ public class FvtmRegistry {
 	public static Config CONFIG;
 	public static boolean is112;
 	public static boolean is120;
-	public static boolean is121;
+	public static boolean is26p;
 	public static boolean isFMT;
 	public static boolean notFMT;
 	//
@@ -91,7 +91,7 @@ public class FvtmRegistry {
 		UniReg.LOADER_VERSION = loadver;
 		is112 = EnvInfo.is112();
 		is120 = EnvInfo.is120();
-		is121 = EnvInfo.is121();
+		is26p = EnvInfo.is26P();
 		notFMT = !(isFMT = loadver.equals("FMT"));
 		CONFIG_DIR = conf;
 		if(!CONFIG_DIR.exists()) CONFIG_DIR.mkdirs();

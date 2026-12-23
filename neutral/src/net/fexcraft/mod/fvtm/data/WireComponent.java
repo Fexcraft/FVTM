@@ -54,7 +54,7 @@ public class WireComponent extends Content<WireComponent> implements WithItem {
 		texture = ContentConfigUtil.getTextures(map).get(0);
 		accepts = ContentConfigUtil.getStringList(map, "Accepts");
 		if(accepts.isEmpty()) accepts.add("universal");
-		if(EnvInfo.CLIENT || EnvInfo.is121()){
+		if(EnvInfo.CLIENT || EnvInfo.is26P()){
 			modelid = map.getString("Model", null);
 			modeldata = new ModelData(map);
 		}

@@ -21,7 +21,7 @@ public class PartSlots extends LinkedHashMap<String, PartSlot> {
 		for(Entry<String, JsonValue<?>> entry : map.entries()){
 			put(entry.getKey(), new PartSlot(entry.getKey(), entry.getValue()));
 		}
-		if(EnvInfo.CLIENT || EnvInfo.is121()){
+		if(EnvInfo.CLIENT || EnvInfo.is26P()){
 			count = new HashMap<>();
 			for(PartSlot slot : this.values()){
 				if(count.containsKey(slot.type)) count.put(slot.type, count.get(slot.type) + 1);

@@ -75,7 +75,7 @@ public class RailGauge extends Content<RailGauge> implements WithItem, ItemTextu
 			materials.add(UseMat.parse(EnvInfo.is112() ? "#ingotIron" : "#c:ingots/iron", 0.25f));
 			materials.add(UseMat.parse(EnvInfo.is112() ? "#plankWood" : "#minecraft:planks", 0.2f));
 		}
-		if(EnvInfo.CLIENT || EnvInfo.is121()){
+		if(EnvInfo.CLIENT || EnvInfo.is26P()){
 			modelid = map.getString("Model", null);
 			modeldata = new ModelData(map);
 		}

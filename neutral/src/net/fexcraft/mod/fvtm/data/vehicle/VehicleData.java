@@ -205,13 +205,6 @@ public class VehicleData extends ContentData<Vehicle, VehicleData> implements Co
 		}
 		//
 		texture.load(compound);
-		if(!EnvInfo.is121()){//reading in old data
-			for(String str : channels.keySet()){
-				if(compound.has("RGB_" + str)){
-					channels.get(str).packed = compound.getInteger("RGB_" + str);
-				}
-			}
-		}
 		if(compound.has("RGBChannels")){
 			TagCW rgb = compound.getCompound("RGBChannels");
 			for(String str : channels.keySet()){

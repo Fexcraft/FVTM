@@ -62,7 +62,7 @@ public class Sign extends Content<Sign> implements WithItem, Textureable.Texture
 		base = map.getBoolean("Base", false);
 		//
         ctab = map.getString("CreativeTab", "default");
-		if(EnvInfo.CLIENT || EnvInfo.is121()){
+		if(EnvInfo.CLIENT || EnvInfo.is26P()){
 			modelid = map.getString("Model", null);
 			modeldata = new ModelData(map);
 		}

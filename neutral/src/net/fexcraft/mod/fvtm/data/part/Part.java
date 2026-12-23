@@ -141,7 +141,7 @@ public class Part extends Content<Part> implements TextureHolder, SoundHolder, W
 			}
 		}
 		//TODO load scripts
-		if(EnvInfo.CLIENT || EnvInfo.is121()){
+		if(EnvInfo.CLIENT || EnvInfo.is26P()){
 			modelid = map.getString("Model", null);
 			modeldata = new ModelData(map);
 		}

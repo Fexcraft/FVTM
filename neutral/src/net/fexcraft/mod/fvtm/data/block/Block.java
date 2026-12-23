@@ -116,7 +116,7 @@ public class Block extends Content<Block> implements TextureHolder, ColorHolder,
 		oredict = map.getString("OreDictionary", null);
 		modelid = map.getString("Model", null);
 		if(modelid == null || modelid.equals("null") || modelid.startsWith("baked|")) plain_model = true;
-		if(EnvInfo.CLIENT || EnvInfo.is121()){
+		if(EnvInfo.CLIENT || EnvInfo.is26P()){
 			modeldata = new ModelData(map);
 			if(modeldata.getBoolean("Baked", false)) plain_model = true;
 		}

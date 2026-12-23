@@ -445,7 +445,6 @@ public class DefaultPrograms {
 			return "fvtm:glow";
 		}
 
-
 		@Override
 		public RenderOrder order(){
 			return RenderOrder.BLENDED;
@@ -503,6 +502,11 @@ public class DefaultPrograms {
 		@Override
 		public Program parse(String[] args){
 			return new AttributeLights(args[0], args.length > 1 ? Boolean.parseBoolean(args[1]) : false);
+		}
+
+		@Override
+		public RenderOrder order(){
+			return RenderOrder.BLENDED;
 		}
 
 	}

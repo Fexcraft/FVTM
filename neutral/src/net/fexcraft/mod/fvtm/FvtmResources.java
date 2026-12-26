@@ -560,7 +560,10 @@ public abstract class FvtmResources {
 			return PART_FUNCTIONS.get(key).newInstance();
 		}
 		catch(Exception e){
-			if(EnvInfo.DEV && notFMT) e.printStackTrace();
+			if(EnvInfo.DEV && notFMT){
+				FvtmLogger.marker("Part Function not found: " + key);
+				e.printStackTrace();
+			}
 			return null;
 		}
 	}

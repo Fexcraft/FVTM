@@ -43,8 +43,12 @@ import net.fexcraft.mod.uni.EnvInfo;
 import net.fexcraft.mod.uni.UniChunk;
 import net.fexcraft.mod.uni.UniEntity;
 import net.fexcraft.mod.uni.impl.AABBI;
+import net.fexcraft.mod.uni.impl.UniFluidTank21;
+import net.fexcraft.mod.uni.impl.UniInventory21;
 import net.fexcraft.mod.uni.impl.WrapperHolderImpl;
 import net.fexcraft.mod.uni.inv.StackWrapper;
+import net.fexcraft.mod.uni.inv.UniFluidTank;
+import net.fexcraft.mod.uni.inv.UniInventory;
 import net.fexcraft.mod.uni.ui.UISlot;
 import net.fexcraft.mod.uni.world.AABB;
 import net.fexcraft.mod.uni.world.EntityW;
@@ -204,16 +208,18 @@ public class FVTM implements ModInitializer {
 			var pack = Pack.readMetaAndCreate(pli, rs, PackType.SERVER_DATA, new PackSelectionConfig(true, Pack.Position.BOTTOM, false));
 			fvtm_packs.add(cons -> cons.accept(pack));
 		}
-		FvtmResources.INSTANCE.registerFvtmBlocks();
-		FvtmResources.INSTANCE.registerFvtmItems();
-		if(Config.MD_VEHICLE){
-			FvtmResources.INSTANCE.registerAttributes();
-			FvtmResources.INSTANCE.registerFunctions();
-			FvtmResources.INSTANCE.registerHandlers();
-		}
-		FvtmResources.INSTANCE.searchContent();
-		FvtmResources.INSTANCE.createContentBlocks();
-		FvtmResources.INSTANCE.createContentItems();
+		FCL.INIT_COMPLETE.add(() -> {
+			FvtmResources.INSTANCE.registerFvtmBlocks();
+			FvtmResources.INSTANCE.registerFvtmItems();
+			if(Config.MD_VEHICLE){
+				FvtmResources.INSTANCE.registerAttributes();
+				FvtmResources.INSTANCE.registerFunctions();
+				FvtmResources.INSTANCE.registerHandlers();
+			}
+			FvtmResources.INSTANCE.searchContent();
+			FvtmResources.INSTANCE.createContentBlocks();
+			FvtmResources.INSTANCE.createContentItems();
+		});
 		//
 		(Packets.INSTANCE = new Packets21()).init();
 		FvtmRegistry.VEHICLES.forEach(vehicle -> {

@@ -123,6 +123,8 @@ public class UIKeys {
 		UniReg.registerMenu(VEHICLE_FUEL, "fvtm:uis/vehicle_fuel", VehicleFuelCon.class);
 		UniReg.registerUI(VEHICLE_INVENTORY_ITEM, VehicleInvItems.class);
 		UniReg.registerMenu(VEHICLE_INVENTORY_ITEM, "fvtm:uis/inventory_item", VehicleInvItemsCon.class);
+		UniReg.registerUI(VEHICLE_INVENTORY_FLUID, VehicleInvFluid.class);
+		UniReg.registerMenu(VEHICLE_INVENTORY_FLUID, "fvtm:uis/inventory_fluid", VehicleInvFluidCon.class);
 	}
 
 }

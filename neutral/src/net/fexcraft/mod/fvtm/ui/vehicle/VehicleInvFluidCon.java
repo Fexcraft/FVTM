@@ -53,9 +53,11 @@ public class VehicleInvFluidCon extends ContainerInterface {
 		date = Time.getDate();
 		boolean changes = false;
 		if(!inventory.empty(0) && inv.tank.amount() > 0){
+			if(inventory.get(0).count() > 1) return;
 			if(tryFillItem()) changes = true;
 		}
 		if(!inventory.empty(1) && inv.tank.amount() < inv.tank.capacity()){
+			if(inventory.get(1).count() > 1) return;
 			if(tryFillTank()) changes = true;
 		}
 		if(!player.entity.isOnClient() && changes){

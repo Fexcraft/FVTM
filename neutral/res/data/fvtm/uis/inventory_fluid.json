@@ -1,0 +1,59 @@
+{
+	"_info_": "Fluid Inventory UI",
+	"background": false,
+	"size": [ 176, 154 ],
+	"tabs": {
+		"main": {
+			"texture": "fvtm:textures/gui/inventory_fluid.png",
+			"size": [ 176, 154 ],
+			"pos": [ 0, 0 ],
+			"texts": [
+				"name",
+				"type",
+				"stored"
+			]
+		}
+	},
+	"texts": {
+		"name": {
+			"size": [ 158, 8 ],
+			"pos": [ 9, 9 ],
+			"autoscale": true,
+			"color": "242424"
+		},
+		"type": {
+			"size": [ 158, 8 ],
+			"pos": [ 9, 23 ],
+			"autoscale": true,
+			"color": "242424"
+		},
+		"stored": {
+			"size": [ 158, 8 ],
+			"pos": [ 9, 37 ],
+			"autoscale": true,
+			"color": "242424"
+		}
+	},
+	"slots": {
+		"output": {
+			"pos": [ 15, 50 ],
+			"player": false,
+			"index": 0
+		},
+		"input": {
+			"pos": [ 145, 50 ],
+			"player": false,
+			"index": 1
+		},
+		"player3x9": {
+			"pos": [ 8, 74 ],
+			"index": 9,
+			"repeat": [ 9, 3 ]
+		},
+		"player1x9": {
+			"pos": [ 8, 130 ],
+			"index": 0,
+			"repeat": [ 9, 1 ]
+		}
+	}
+}

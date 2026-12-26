@@ -76,7 +76,7 @@ public class FuelFiller {
 		if(tank.amount() > fullenough) return;
 		StackWrapper stack = items.get(0);
 		if(tank.isValid(stack)){
-			Pair<StackWrapper, Boolean> res = tank.drainFrom(stack, 1000);
+			Pair<StackWrapper, Boolean> res = tank.drain(stack, 1000);
 			if(res.getRight()) items.set(0, res.getLeft());
 		}
 		else if(selected.isSourceFluid(stack.getID())){

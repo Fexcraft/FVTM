@@ -202,16 +202,18 @@ public class FVTM implements ModInitializer {
 			var pack = Pack.readMetaAndCreate(pli, rs, PackType.SERVER_DATA, new PackSelectionConfig(true, Pack.Position.BOTTOM, false));
 			fvtm_packs.add(cons -> cons.accept(pack));
 		}
-		FvtmResources.INSTANCE.registerFvtmBlocks();
-		FvtmResources.INSTANCE.registerFvtmItems();
-		if(Config.MD_VEHICLE){
-			FvtmResources.INSTANCE.registerAttributes();
-			FvtmResources.INSTANCE.registerFunctions();
-			FvtmResources.INSTANCE.registerHandlers();
-		}
-		FvtmResources.INSTANCE.searchContent();
-		FvtmResources.INSTANCE.createContentBlocks();
-		FvtmResources.INSTANCE.createContentItems();
+		FCL.INIT_COMPLETE.add(() -> {
+			FvtmResources.INSTANCE.registerFvtmBlocks();
+			FvtmResources.INSTANCE.registerFvtmItems();
+			if(Config.MD_VEHICLE){
+				FvtmResources.INSTANCE.registerAttributes();
+				FvtmResources.INSTANCE.registerFunctions();
+				FvtmResources.INSTANCE.registerHandlers();
+			}
+			FvtmResources.INSTANCE.searchContent();
+			FvtmResources.INSTANCE.createContentBlocks();
+			FvtmResources.INSTANCE.createContentItems();
+		});
 		//
 		(Packets.INSTANCE = new Packets21()).init();
 		FvtmRegistry.VEHICLES.forEach(vehicle -> {
